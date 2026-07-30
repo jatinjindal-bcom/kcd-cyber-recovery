@@ -1,0 +1,25 @@
+# KCD Cyber Recovery Demo - Project Context
+You are an AI assistant helping with the Kubernetes Community Day (KCD) session: "Air-Gapped, Immutable, and Isolated: Surviving Ransomware in a Cloud-Native Ecosystem".
+
+## Project Overview
+This project contains a presentation outline and a functional prototype of a Kubernetes cyber recovery scenario using a local `kind` cluster.
+The demo simulates:
+1. A ransomware attack on a stateful app.
+2. Network isolation (Clean Room) using default-deny network policies.
+3. Recovery from an immutable storage source (mocked via MinIO with Object Lock).
+
+## Directory Structure
+- `presentation/`: Contains `outline.md` (the 20 min presentation structure).
+- `manifests/`: K8s manifests for network isolation (`network/`) and storage backups (`storage/`).
+- `demo-app/`: A vulnerable Nginx + Postgres application (`app.yaml`).
+- `scripts/`:
+  - `setup-cluster.sh`: Provisions the kind cluster (with Antrea CNI v2.1.0 and Snapshot Controller).
+  - `simulate-attack.sh`: Phase 1 - Simulates C2 beaconing.
+  - `isolate-workload.sh`: Phase 2 - Quarantines the namespace.
+  - `recover.sh`: Phase 3 - Restores the app into a fenced namespace.
+
+## Current State
+- The cluster setup script was fixed to use Antrea v2.1.0 to resolve ImagePullBackOff errors.
+- The `app.yaml` was stripped of hardcoded namespaces and static NodePorts so the recovery script can dynamically restore it to the `demo-recovered` namespace without conflicts.
+- The bash scripts dynamically fetch the frontend pod name to run `kubectl exec` commands for the attack simulation.
+- The entire working state is committed to git.
