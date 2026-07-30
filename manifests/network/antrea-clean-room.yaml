@@ -1,0 +1,17 @@
+apiVersion: crd.antrea.io/v1alpha1
+kind: ClusterNetworkPolicy
+metadata:
+  name: strict-clean-room-isolation
+spec:
+  priority: 1
+  tier: securityops # Assuming securityops tier or using application tier
+  appliedTo:
+    - namespaceSelector:
+        matchLabels:
+          environment: clean-room
+  ingress:
+    # Deny all incoming traffic to the clean room
+    - action: Drop
+  egress:
+    # Deny all outgoing traffic from the clean room (stops beaconing)
+    - action: Drop
