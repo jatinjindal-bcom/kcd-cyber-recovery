@@ -34,7 +34,7 @@ echo "Waiting for nodes to be ready (without CNI, they will stay NotReady, but A
 sleep 5
 
 echo "Installing Antrea CNI..."
-kubectl apply -f https://github.com/antrea-io/antrea/releases/download/v1.15.0/antrea.yml
+kubectl apply -f https://github.com/antrea-io/antrea/releases/download/v2.1.0/antrea.yml
 
 echo "Waiting for Antrea pods to be running..."
 kubectl wait --for=condition=ready pod -l app=antrea -n kube-system --timeout=120s || true

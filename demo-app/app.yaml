@@ -9,7 +9,7 @@ apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
   name: postgres-pvc
-  namespace: demo-prod
+  # namespace: demo-prod removed so it can be restored to other namespaces
 spec:
   accessModes:
     - ReadWriteOnce
@@ -21,7 +21,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: postgres
-  namespace: demo-prod
+  # namespace: demo-prod removed
 spec:
   selector:
     matchLabels:
@@ -51,7 +51,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: postgres
-  namespace: demo-prod
+  # namespace: demo-prod removed
 spec:
   ports:
   - port: 5432
@@ -63,7 +63,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: web-frontend
-  namespace: demo-prod
+  # namespace: demo-prod removed
 spec:
   selector:
     matchLabels:
@@ -84,12 +84,10 @@ apiVersion: v1
 kind: Service
 metadata:
   name: web-frontend
-  namespace: demo-prod
 spec:
   type: NodePort
   ports:
   - port: 80
     targetPort: 80
-    nodePort: 30080
   selector:
     app: web-frontend

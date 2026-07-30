@@ -9,6 +9,11 @@ kubectl wait --for=condition=ready pod -l app=web-frontend -n demo-prod --timeou
 
 FRONTEND_POD=$(kubectl get pod -l app=web-frontend -n demo-prod -o jsonpath='{.items[0].metadata.name}')
 
+if [ -z "$FRONTEND_POD" ]; then
+  echo "Error: Could not find the frontend pod. Did you deploy the app? (kubectl apply -f ../demo-app/app.yaml -n demo-prod)"
+  exit 1
+fi
+
 echo "Attacker has gained access to pod: $FRONTEND_POD"
 echo "Simulating malware beaconing (C2 communication) and lateral movement..."
 

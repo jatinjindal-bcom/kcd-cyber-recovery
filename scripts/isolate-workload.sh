@@ -16,6 +16,11 @@ echo "Testing beaconing after isolation..."
 
 FRONTEND_POD=$(kubectl get pod -l app=web-frontend -n demo-prod -o jsonpath='{.items[0].metadata.name}')
 
+if [ -z "$FRONTEND_POD" ]; then
+  echo "Error: Could not find the frontend pod."
+  exit 1
+fi
+
 echo "Attempting to contact external C2 server again..."
 # This should time out because of the network policy
 kubectl exec -n demo-prod $FRONTEND_POD -- /bin/sh -c 'curl -s -m 3 http://example.com || echo "Connection blocked by policy!"'
